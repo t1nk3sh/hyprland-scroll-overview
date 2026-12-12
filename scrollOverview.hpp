@@ -77,7 +77,6 @@ class CScrollOverview : public IOverview {
     };
 
     void       close(ECloseMode mode);
-    void       commitCloseSelection();
     void   rebuildWorkspaceImages();
     void   seedRememberedSelections();
     void   redrawAll(bool forcelowres = false);
@@ -309,9 +308,6 @@ class CScrollOverview : public IOverview {
     bool                             closing = false;
     bool                             closeApplied = false; // close() has run its teardown; guards against double-invocation
     bool                             closeRemovalPending = false;
-    ECloseMode                       closeMode = ECloseMode::COMMIT_SELECTION;
-    bool                             closeActivateSelection = false;
-    PHLWORKSPACEREF                  closeTargetWorkspace;
 
     CHyprSignalListener             mouseMoveHook;
     CHyprSignalListener             mouseButtonHook;
